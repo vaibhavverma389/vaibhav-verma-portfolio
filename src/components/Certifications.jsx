@@ -54,7 +54,7 @@ const Certifications = () => {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
+    hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
       y: 0,
@@ -73,15 +73,15 @@ const Certifications = () => {
         {/* Section Header */}
         <motion.div
           className="section-header-wrap"
-          initial={{ opacity: 0, y: -30 }}
+          initial={{ opacity: 0, y: -25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
           <span className="section-kicker">Professional Learning</span>
-          <h2 className="section-heading">Certifications</h2>
+          <h2 className="section-heading">Cognizant Skillspring Certifications</h2>
           <p className="section-subtext">
-            Issued by Cognizant Skillspring, completed July 2026
+            Eight industry certifications completed in July 2026 across Modern AI, Generative AI, Agentic workflows, React engineering, Copilot, Selenium, and Agile methodologies.
           </p>
         </motion.div>
 
@@ -157,6 +157,16 @@ const Certifications = () => {
                     </div>
 
                     <h3 className="cert-title">{cert.title}</h3>
+
+                    {cert.skills && (
+                      <div className="cert-skills-list">
+                        {cert.skills.map((sk, skIdx) => (
+                          <span key={skIdx} className="cert-skill-tag">
+                            {sk}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div>
@@ -167,7 +177,7 @@ const Certifications = () => {
                           Issuer: <span className="cert-issuer">{cert.issuer}</span>
                           <i
                             className="fa-solid fa-circle-check cert-verified-icon"
-                            title="Verified"
+                            title="Verified Certificate"
                             aria-hidden="true"
                           ></i>
                         </span>
