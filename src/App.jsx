@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Achievements from './components/Achievements';
 import Certifications from './components/Certifications';
 import Education from './components/Education';
 import ProblemSolving from './components/ProblemSolving';
@@ -15,7 +16,7 @@ function App() {
   return (
     <div className="App">
       <a href="#main" className="skip-link">Skip to content</a>
-      <div className="bg-orbs">
+      <div className="bg-orbs" aria-hidden="true">
         <div className="orb orb-1"></div>
         <div className="orb orb-2"></div>
       </div>
@@ -25,6 +26,7 @@ function App() {
         <About />
         <Skills />
         <Projects />
+        <Achievements />
         <Certifications />
         <Education />
         <ProblemSolving />
