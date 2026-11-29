@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { LEETCODE_COUNT, LEETCODE_SOLVED, DSA_TOPICS } from '../data/site';
+import { LEETCODE_COUNT, LEETCODE_SOLVED, LEETCODE_STATS, DSA_TOPICS } from '../data/site';
 
 const LEETCODE_USERNAME = 'vaibhavverma389';
 const LEETCODE_PROFILE_URL = `https://leetcode.com/${LEETCODE_USERNAME}`;
 
 const ProblemSolving = () => {
   const [stats, setStats] = useState({
-    totalSolved: LEETCODE_COUNT,
-    easySolved: 165,
-    mediumSolved: 165,
-    hardSolved: 25,
+    totalSolved: LEETCODE_STATS.total,
+    easySolved: LEETCODE_STATS.easy,
+    mediumSolved: LEETCODE_STATS.medium,
+    hardSolved: LEETCODE_STATS.hard,
+    attempting: LEETCODE_STATS.attempting,
     acceptanceRate: 58.4,
     ranking: 'Top 15%',
     isLive: false,
@@ -49,10 +50,11 @@ const ProblemSolving = () => {
 
         if (data && data.status === 'success' && data.totalSolved) {
           const liveData = {
-            totalSolved: Math.max(data.totalSolved, LEETCODE_COUNT),
-            easySolved: data.easySolved || 165,
-            mediumSolved: data.mediumSolved || 165,
-            hardSolved: data.hardSolved || 25,
+            totalSolved: Math.max(data.totalSolved, LEETCODE_STATS.total),
+            easySolved: data.easySolved || LEETCODE_STATS.easy,
+            mediumSolved: data.mediumSolved || LEETCODE_STATS.medium,
+            hardSolved: data.hardSolved || LEETCODE_STATS.hard,
+            attempting: LEETCODE_STATS.attempting,
             acceptanceRate: data.acceptanceRate || 58.4,
             ranking: data.ranking ? `#${data.ranking.toLocaleString()}` : 'Top 15%',
             isLive: true,
@@ -146,11 +148,11 @@ const ProblemSolving = () => {
               </div>
 
               <div className="dsa-counter">
-                {stats.totalSolved}+ Problems Solved
+                {stats.totalSolved} / 4,128 Solved
               </div>
 
               <p className="dsa-subtext">
-                Daily algorithmic practice strengthening asymptotic complexity analysis, memory constraints, recursive divide-and-conquer, and dynamic programming state transitions.
+                Continuous practice on LeetCode across fundamental, intermediate, and advanced algorithmic patterns — optimizing worst-case bounds, recursion trees, and state memoization.
               </p>
 
               <div className="dsa-cta-group">
@@ -173,7 +175,7 @@ const ProblemSolving = () => {
                   <span className="metric-tag">Easy</span>
                   <i className="fa-solid fa-circle-check" aria-hidden="true"></i>
                 </div>
-                <div className="metric-val">{stats.easySolved}</div>
+                <div className="metric-val">{stats.easySolved} <span className="metric-subtotal">/ 979</span></div>
                 <div className="metric-label">Foundational Fundamentals</div>
               </div>
 
@@ -182,8 +184,8 @@ const ProblemSolving = () => {
                   <span className="metric-tag">Medium</span>
                   <i className="fa-solid fa-bolt" aria-hidden="true"></i>
                 </div>
-                <div className="metric-val">{stats.mediumSolved}</div>
-                <div className="metric-label">Core Interview Problems</div>
+                <div className="metric-val">{stats.mediumSolved} <span className="metric-subtotal">/ 2,154</span></div>
+                <div className="metric-label">Core Technical Problems</div>
               </div>
 
               <div className="dsa-metric-card metric-hard">
@@ -191,21 +193,75 @@ const ProblemSolving = () => {
                   <span className="metric-tag">Hard</span>
                   <i className="fa-solid fa-fire" aria-hidden="true"></i>
                 </div>
-                <div className="metric-val">{stats.hardSolved}</div>
+                <div className="metric-val">{stats.hardSolved} <span className="metric-subtotal">/ 995</span></div>
                 <div className="metric-label">Advanced Optimization</div>
               </div>
 
               <div className="dsa-metric-card metric-profile">
                 <div className="metric-header">
-                  <span className="metric-tag">Profile</span>
-                  <i className="fa-solid fa-chart-line" aria-hidden="true"></i>
+                  <span className="metric-tag">Attempting</span>
+                  <i className="fa-solid fa-spinner" aria-hidden="true"></i>
                 </div>
-                <div className="metric-val">{stats.acceptanceRate}%</div>
-                <div className="metric-label">Acceptance Rate</div>
+                <div className="metric-val">{stats.attempting}</div>
+                <div className="metric-label">Active Problem Sets</div>
               </div>
             </div>
           </div>
         </motion.div>
+
+        {/* LeetCode Verified Skills Breakdown from Profile */}
+        <div className="dsa-profile-skills-section">
+          <h3 className="dsa-topics-header">
+            <i className="fa-solid fa-chart-pie" aria-hidden="true"></i> Verified LeetCode Problem Solved by Topic
+          </h3>
+
+          <div className="dsa-skill-categories-wrap">
+            {/* Advanced Category */}
+            <div className="dsa-skill-tier">
+              <div className="tier-header tier-advanced">
+                <span className="tier-dot"></span>
+                <span className="tier-name">Advanced</span>
+              </div>
+              <div className="tier-badges-row">
+                {LEETCODE_STATS.skills.advanced.map((item, idx) => (
+                  <span key={idx} className="dsa-badge-pill badge-tier-advanced">
+                    {item.name} <strong className="badge-count">x{item.count}</strong>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Intermediate Category */}
+            <div className="dsa-skill-tier">
+              <div className="tier-header tier-intermediate">
+                <span className="tier-dot"></span>
+                <span className="tier-name">Intermediate</span>
+              </div>
+              <div className="tier-badges-row">
+                {LEETCODE_STATS.skills.intermediate.map((item, idx) => (
+                  <span key={idx} className="dsa-badge-pill badge-tier-intermediate">
+                    {item.name} <strong className="badge-count">x{item.count}</strong>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Fundamental Category */}
+            <div className="dsa-skill-tier">
+              <div className="tier-header tier-fundamental">
+                <span className="tier-dot"></span>
+                <span className="tier-name">Fundamental</span>
+              </div>
+              <div className="tier-badges-row">
+                {LEETCODE_STATS.skills.fundamental.map((item, idx) => (
+                  <span key={idx} className="dsa-badge-pill badge-tier-fundamental">
+                    {item.name} <strong className="badge-count">x{item.count}</strong>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
 
         {/* 12 Highlighted DSA Topic Cards */}
         <div style={{ marginTop: '50px' }}>
