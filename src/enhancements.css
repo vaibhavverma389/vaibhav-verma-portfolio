@@ -1576,3 +1576,102 @@ section[id] { scroll-margin-top: 76px; }
   border: none;
   border-radius: 8px;
 }
+
+
+/* ==================== LEETCODE VERIFIED SKILLS BADGES ==================== */
+.metric-subtotal {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.dsa-profile-skills-section {
+  margin-top: 40px;
+  background: linear-gradient(145deg, rgba(17, 27, 45, 0.85), rgba(11, 17, 32, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 24px 28px;
+}
+
+.dsa-skill-categories-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 14px;
+}
+
+.dsa-skill-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tier-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.tier-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.tier-advanced .tier-dot { background: #f87171; box-shadow: 0 0 8px rgba(248, 113, 113, 0.6); }
+.tier-advanced .tier-name { color: #fca5a5; }
+
+.tier-intermediate .tier-dot { background: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.6); }
+.tier-intermediate .tier-name { color: #fde68a; }
+
+.tier-fundamental .tier-dot { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.6); }
+.tier-fundamental .tier-name { color: #bae6fd; }
+
+.tier-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dsa-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.dsa-badge-pill:hover {
+  transform: translateY(-2px);
+}
+
+.badge-tier-advanced {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+
+.badge-tier-intermediate {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #fde68a;
+}
+
+.badge-tier-fundamental {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #7dd3fc;
+}
+
+.badge-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  opacity: 0.9;
+}
