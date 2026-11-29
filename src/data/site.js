@@ -12,7 +12,7 @@ export const PERSONAL_INFO = {
 
 I architect and deploy production web systems with stateless JWT authentication, role-based access control (RBAC), and fraud-resistant Razorpay payment gateway integration using server-side HMAC-SHA256 signature verification. In database engineering, I design concurrency-safe MongoDB operations utilizing atomic updates ($push, $inc, $pull) to eliminate race conditions and double-booking, and optimize query latency by approximately 25% to 30% through index design and pipeline restructuring.
 
-I also integrate AI capabilities using the Google Gemini API with deterministic fallback heuristics (Python micro-processes) for high-availability production environments. Grounded in strong computer science fundamentals, data structures, and algorithms (355+ LeetCode problems solved), I adhere to disciplined software development practices and scalable cloud deployment workflows.`,
+I also integrate AI capabilities using the Google Gemini API with deterministic fallback heuristics (Python micro-processes) for high-availability production environments. Grounded in strong computer science fundamentals, data structures, and algorithms (374+ LeetCode problems solved), I adhere to disciplined software development practices and scalable cloud deployment workflows.`,
   location: 'Ayodhya, India',
   email: 'vaibhav.verma.sde@gmail.com',
   phone: '+91 7985589506',
@@ -34,14 +34,14 @@ export const RESUME_PATH = '/files/Vaibhav_Verma_FullStack_SDE_Resume.pdf';
 export const RESUME_NAME = 'Vaibhav_Verma_FullStack_SDE_Resume.pdf';
 export const RESUME_FALLBACK_PATH = '/files/Vaibhav_Verma_Resume_SDE.pdf';
 
-export const LEETCODE_COUNT = 355;
+export const LEETCODE_COUNT = 374;
 export const LEETCODE_SOLVED = `${LEETCODE_COUNT}+`;
 export const PROJECT_COUNT = 6;
 export const PROJECTS_SHIPPED = `${PROJECT_COUNT}+`;
 export const SITE_URL = 'https://vaibhav-verma-portfolio.netlify.app';
 
 export const HERO_HIGHLIGHTS = [
-  { icon: 'fa-code', text: '355+ LeetCode Problems Solved' },
+  { icon: 'fa-code', text: '374+ LeetCode Problems Solved' },
   { icon: 'fa-folder-open', text: '6+ Production Projects' },
   { icon: 'fa-gauge-high', text: 'Up to ~30% API Latency Reduction' },
   { icon: 'fa-layer-group', text: 'MERN Stack Development' },
@@ -389,15 +389,54 @@ export const ADDITIONAL_PROJECTS = [
   },
 ];
 
+export const LEETCODE_STATS = {
+  total: 374,
+  totalAvailable: 4128,
+  easy: 220,
+  easyTotal: 979,
+  medium: 139,
+  mediumTotal: 2154,
+  hard: 15,
+  hardTotal: 995,
+  attempting: 10,
+  skills: {
+    advanced: [
+      { name: 'Dynamic Programming', count: 38 },
+      { name: 'Divide and Conquer', count: 14 },
+      { name: 'Backtracking', count: 12 },
+      { name: 'Game Theory', count: 3 },
+      { name: 'Quickselect', count: 3 },
+      { name: 'Trie', count: 3 },
+      { name: 'Union-Find', count: 2 },
+      { name: 'Monotonic Stack', count: 2 },
+    ],
+    intermediate: [
+      { name: 'Math', count: 114 },
+      { name: 'Hash Table', count: 45 },
+      { name: 'Bit Manipulation', count: 36 },
+    ],
+    fundamental: [
+      { name: 'Array', count: 195 },
+      { name: 'Sorting', count: 50 },
+      { name: 'String', count: 48 },
+      { name: 'Two Pointers', count: 46 },
+      { name: 'Simulation', count: 32 },
+      { name: 'Matrix', count: 22 },
+      { name: 'Linked List', count: 21 },
+      { name: 'Stack', count: 16 },
+    ],
+  },
+};
+
 export const ACHIEVEMENTS = [
   {
-    id: 'leetcode-355',
-    title: '355+ DSA Problems Solved on LeetCode',
+    id: 'leetcode-374',
+    title: '374+ DSA Problems Solved on LeetCode',
     category: 'Competitive Programming',
     icon: 'fa-code',
-    metric: '355+ Solved',
+    metric: '374+ Solved',
     description:
-      'Consistent problem-solving track record across Arrays, Dynamic Programming, Trees, Graphs, and Backtracking, demonstrating deep asymptotic analysis and algorithmic optimization.',
+      'Verified milestone of 374 problems solved (220 Easy, 139 Medium, 15 Hard) across Arrays (195), Dynamic Programming (38), Sorting (50), Two Pointers (46), Hash Tables (45), and Math (114).',
     badge: 'Algorithmic Excellence',
     link: 'https://leetcode.com/vaibhavverma389',
     linkLabel: 'View LeetCode Profile',
